@@ -20,8 +20,8 @@ NonCommercial (NC): The materials may not be used for commercial purposes.
 ShareAlike (SA): Adaptations must be distributed under the same license.
 For the full license terms, see:
 
-CC BY-NC-SA 4.0 — Legal Code
-CC BY-NC-SA 4.0 — License Summary
+### CC BY-NC-SA 4.0 — Legal Code
+### CC BY-NC-SA 4.0 — License Summary
 
 Materials explicitly identified as belonging to third parties are excluded from this license unless otherwise stated.
 
