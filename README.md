@@ -1,8 +1,8 @@
-ProxiMS Project
+# ProxiMS Project
 
 This code is part of the paper "Detection of proteoglycans and glycosaminoglycans by mass spectrometry: a state-of-the art perspective" submitted to the JHC journal.
 
-Copyright and License
+# Copyright and License
 Unless otherwise stated, the course materials in this repository are licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
 
 © 2026 Department of Biochemical and Physiological Sciences School of Biosciences Faculty of Health and Medical Sciences, University of Surrey, Guildford, Surrey, UK
@@ -22,6 +22,8 @@ For the full license terms, see:
 
 CC BY-NC-SA 4.0 — Legal Code
 CC BY-NC-SA 4.0 — License Summary
+
 Materials explicitly identified as belonging to third parties are excluded from this license unless otherwise stated.
 
+# Citation
 If you use this software, please cite the paper above.
