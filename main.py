@@ -406,11 +406,11 @@ class ProteinAnalyzer:
             "basic_min",
             "basic_max",
             *[
-                f"Theor_seq_cov_{mc}MC_fraction"
+                f"Trypsin_{mc}MC_fraction"
                 for mc in range(self.max_missed_cleavages + 1)
             ],
             *[
-                f"Theor_seq_cov_{mc}MC_%"
+                f"Trypsin_{mc}MC_%"
                 for mc in range(self.max_missed_cleavages + 1)
             ]
         ]
