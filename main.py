@@ -252,10 +252,10 @@ class ProteinAnalyzer:
         maximum = max(lengths)
 
         # Fraction restricted to 7-25 amino acids
-        valid_lengths = [
-            length for length in lengths
-            if MIN_STATS_LENGTH <= length <= MAX_STATS_LENGTH
-        ]
+        #valid_lengths = [
+        #    length for length in lengths
+         #   if MIN_STATS_LENGTH <= length <= MAX_STATS_LENGTH
+        #]
 
         #fraction = len(valid_lengths) / len(lengths)
 
