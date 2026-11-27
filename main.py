@@ -327,6 +327,27 @@ class ProteinAnalyzer:
             )
         )
 
+    def fraction_by_missed_cleavages(self,  base_peptides: list, ) -> list:
+        fractions = []
+        for mc in range(self.max_missed_cleavages + 1):
+            peptides = self.apply_missed_cleavages(
+                base_peptides, mc
+            )
+
+            valid = sum(
+                1 for _, _, peptide in peptides
+                if MIN_STATS_LENGTH <= len(peptide) <= MAX_STATS_LENGTH
+            )
+
+            fraction = (
+                valid / len(peptides)
+                if peptides else None
+            )
+
+            fractions.append(round(fraction, 4) if fraction is not None else None)
+
+        return fractions
+
     # ======================================================
     # CALCULATE COVERAGE FOR EACH MISSED-CLEAVAGE LEVEL
     # ======================================================
@@ -369,7 +390,10 @@ class ProteinAnalyzer:
             "acidic_avg",
             "acidic_min",
             "acidic_max",
-            "acidic_fraction",
+            *[
+               f"GluC_{mc}MC_fraction"
+                for mc in range(self.max_missed_cleavages + 1)
+            ],
             *[
             f"GluC_{mc}MC_%"
             for mc in range(self.max_missed_cleavages + 1)
@@ -381,7 +405,10 @@ class ProteinAnalyzer:
             "basic_avg",
             "basic_min",
             "basic_max",
-            "basic_fraction",
+            *[
+                f"Trypsin_{mc}MC_fraction"
+                for mc in range(self.max_missed_cleavages + 1)
+            ],
             *[
                 f"Trypsin_{mc}MC_%"
                 for mc in range(self.max_missed_cleavages + 1)
@@ -422,6 +449,14 @@ class ProteinAnalyzer:
                 trypsin_base = self.digest_trypsin(seq)
                 gluc_base = self.digest_gluc(seq)
 
+                gluc_fractions = self.fraction_by_missed_cleavages(
+                    gluc_base
+                )
+
+                trypsin_fractions = self.fraction_by_missed_cleavages(
+                    trypsin_base
+                )
+
                 # Coverage for 0, 1, ..., max missed cleavages
                 trypsin_coverages = (
                     self.coverage_by_missed_cleavages(
@@ -443,12 +478,14 @@ class ProteinAnalyzer:
                     percent_DE,
                     stats.acidic_nnd,
                     *stats.acidic,
+                    *gluc_fractions,
                     *gluc_coverages,
                     R,
                     K,
                     percent_RK,
                     stats.basic_nnd,
                     *stats.basic,
+                    *trypsin_fractions,
                     *trypsin_coverages,
                 ])
 
