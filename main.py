@@ -257,9 +257,9 @@ class ProteinAnalyzer:
             if MIN_STATS_LENGTH <= length <= MAX_STATS_LENGTH
         ]
 
-        fraction = len(valid_lengths) / len(lengths)
+        #fraction = len(valid_lengths) / len(lengths)
 
-        return avg, minimum, maximum, fraction
+        return avg, minimum, maximum #, fraction
 
 
 
@@ -477,14 +477,14 @@ class ProteinAnalyzer:
                     E,
                     percent_DE,
                     stats.acidic_nnd,
-                    *stats.acidic[:3],
+                    *stats.acidic,
                     *gluc_fractions,
                     *gluc_coverages,
                     R,
                     K,
                     percent_RK,
                     stats.basic_nnd,
-                    *stats.basic[:3],
+                    *stats.basic,
                     *trypsin_fractions,
                     *trypsin_coverages,
                 ])
