@@ -152,10 +152,7 @@ class ProteinAnalyzer:
     # ======================================================
 
     @staticmethod
-    def apply_missed_cleavages(
-        peptides: list,
-        mc: int,
-    ) -> list:
+    def apply_missed_cleavages(peptides: list, mc: int) -> list:
 
         if mc < 0:
             raise ValueError("Missed cleavages must be >= 0.")
@@ -209,20 +206,14 @@ class ProteinAnalyzer:
             if min_length <= peptide_length <= max_length:
                 covered.update(range(start, end))
 
-        return round(
-            100 * len(covered) / sequence_length,
-            2
-        )
+        return round(100 * len(covered) / sequence_length, 2)
 
     # ======================================================
     # CALCULATE ORIGINAL PEPTIDE STATISTICS
     # ======================================================
 
     @staticmethod
-    def calculate_peptide_statistics(
-            seq: str,
-            residues: set,
-    ) -> tuple:
+    def calculate_peptide_statistics(seq: str, residues: set) -> tuple:
 
         cuts = [
             i for i, aa in enumerate(seq[:-1])
@@ -268,10 +259,7 @@ class ProteinAnalyzer:
     # ======================================================
 
     @staticmethod
-    def calculate_nnd(
-        seq: str,
-        residues: set,
-    ) -> Optional[float]:
+    def calculate_nnd( seq: str, residues: set) -> Optional[float]:
 
         positions = [
             i + 1
@@ -327,7 +315,7 @@ class ProteinAnalyzer:
             )
         )
 
-    def fraction_by_missed_cleavages(self,  base_peptides: list, ) -> list:
+    def fraction_by_missed_cleavages(self,  base_peptides: list) -> list:
         fractions = []
         for mc in range(self.max_missed_cleavages + 1):
             peptides = self.apply_missed_cleavages(
@@ -352,11 +340,7 @@ class ProteinAnalyzer:
     # CALCULATE COVERAGE FOR EACH MISSED-CLEAVAGE LEVEL
     # ======================================================
 
-    def coverage_by_missed_cleavages(
-        self,
-        sequence: str,
-        base_peptides: list,
-    ) -> list:
+    def coverage_by_missed_cleavages(self, sequence: str, base_peptides: list) -> list:
 
         coverages = []
 
@@ -415,12 +399,7 @@ class ProteinAnalyzer:
             ]
         ]
 
-        with open(
-            self.output_file,
-            "w",
-            newline="",
-            encoding="utf-8",
-        ) as f:
+        with open(self.output_file, "w",  newline="",  encoding="utf-8") as f:
 
             writer = csv.writer(f)
             writer.writerow(header)
@@ -496,5 +475,4 @@ class ProteinAnalyzer:
 
 if __name__ == "__main__":
     analyzer = ProteinAnalyzer("proteins.fasta", "global_results.csv",  max_missed_cleavages=2)
-
     analyzer.run()
