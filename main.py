@@ -370,31 +370,31 @@ class ProteinAnalyzer:
             "D_count",
             "E_count",
             "%DE",
-            "acidic_nearest_neighbor_distance",
-            "acidic_avg",
-            "acidic_min",
-            "acidic_max",
+            "Acidic_proximity_score",
+            "GluC_Average_peptide_length_0MC",
+            "GluC_Min_peptide_length_0MC",
+            "GluC_Max_peptide_length_0MC",
             *[
-               f"GluC_{mc}MC_fraction"
+               f"Acidic_MS_fraction_{mc}MC"
                 for mc in range(self.max_missed_cleavages + 1)
             ],
             *[
-            f"GluC_{mc}MC_%"
+            f"GluC_Theoretical_Sequence_Coverage_{mc}MC%"
             for mc in range(self.max_missed_cleavages + 1)
             ],
             "R_count",
             "K_count",
             "%RK",
-            "basic_nearest_neighbor_distance",
-            "basic_avg",
-            "basic_min",
-            "basic_max",
+            "Basic_proximity_score",
+            "Trypsin_Average_peptide_length_0MC",
+            "Trypsin_Min_peptide_length_0MC",
+            "Trypsin_Max_peptide_length_0MC",
             *[
-                f"Trypsin_{mc}MC_fraction"
+                f"Basic_MS_fraction_{mc}MC"
                 for mc in range(self.max_missed_cleavages + 1)
             ],
             *[
-                f"Trypsin_{mc}MC_%"
+                f"Trypsin_Theoretical_Sequence_Coverage_{mc}MC%"
                 for mc in range(self.max_missed_cleavages + 1)
             ]
         ]
